@@ -1,0 +1,68 @@
+@import "tailwindcss";
+
+:root {
+  --background: #0f172a;
+  /* Dark primary background */
+  --foreground: #f8fafc;
+  /* Light text */
+  --primary: #3b82f6;
+  /* Accent blue */
+  --muted: #94a3b8;
+  /* Subtext */
+  --card: #1e293b;
+  /* Card surface */
+}
+
+/* Tailwind theme mappings */
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-muted: var(--muted);
+  --color-card: var(--card);
+
+  --font-sans: var(--font-geist-sans);
+}
+
+/* Light mode fallback (optional) */
+@media (prefers-color-scheme: light) {
+  :root {
+    --background: #ffffff;
+    --foreground: #111111;
+    --card: #f1f5f9;
+  }
+}
+
+/* Global reset */
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans), sans-serif;
+}
+
+/* Section rhythm */
+section {
+  padding-block: 6rem;
+}
+@keyframes aurora {
+  0% {
+    transform: translate(0px, 0px) rotate(0deg);
+  }
+
+  50% {
+    transform: translate(80px, -60px) rotate(180deg);
+  }
+
+  100% {
+    transform: translate(0px, 0px) rotate(360deg);
+  }
+}
+
+.animate-aurora {
+  animation: aurora 12s linear infinite;
+}
+
+.animate-aurora-delay {
+  animation: aurora 16s linear infinite reverse;
+}
+
